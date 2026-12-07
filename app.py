@@ -12,9 +12,8 @@ st.set_page_config(
     layout="wide"
 )
 
-# -----------------------------
 # Configuration / defaults
-# -----------------------------
+
 DEFAULTS = {
     "loan_amount": 40000,
     "reason": "Cover an Unexpected Cost",
@@ -36,17 +35,15 @@ for key, value in DEFAULTS.items():
 if "last_result" not in st.session_state:
     st.session_state.last_result = None
 
-# -----------------------------
 # Load trained model
-# -----------------------------
+
 model_path = Path(__file__).parent / "my_model.pkl"
 with open(model_path, "rb") as file:
     model = pickle.load(file)
 
 
-# -----------------------------
 # Helpers
-# -----------------------------
+
 def fico_category(score: int) -> str:
     if score < 580:
         return "Poor"
@@ -65,7 +62,7 @@ def taco_rating(score: float) -> str:
 
 
 def clear_prediction():
-    # Editing an input clears results from the previous applicant.
+    # Editing an input clears results.
     st.session_state.last_result = None
 
 
@@ -162,8 +159,7 @@ def taco_celebration():
             f'transform="rotate({angle} {x} {y})"/>'
         )
 
-    # Use the actual taco emoji for a more recognizable taco look.
-    # Most browsers render this much closer to the 🌮 emoji the user expects.
+    # Taco emoji
     tacos = []
     for row in range(4):
         for col in range(4):
@@ -229,22 +225,19 @@ def taco_celebration():
     )
 
 
-# -----------------------------
 # Header
-# -----------------------------
+
 st.title("Loan Approval Prediction")
 st.write("BUS 458 Final Project - Martin Lecole")
 st.write(
     "Enter the applicant's information below to predict "
     "whether they are likely to be approved for a loan."
 )
-st.caption("Classroom demonstration only. Not intended for actual lending decisions.")
 st.divider()
 st.subheader("Applicant Financial Profile")
 
-# -----------------------------
 # Live applicant inputs (outside a form so FICO updates immediately)
-# -----------------------------
+
 col1, col2, col3 = st.columns(3)
 
 with col1:
@@ -341,9 +334,8 @@ if predict_clicked:
         "best_payout_index": float(best_row["Payout Index"]),
     }
 
-# -----------------------------
 # Results
-# -----------------------------
+
 if st.session_state.last_result is not None:
     result = st.session_state.last_result
     prediction = result["prediction"]
